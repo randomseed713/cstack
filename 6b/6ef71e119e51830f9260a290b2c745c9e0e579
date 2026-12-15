@@ -1,0 +1,38 @@
+evals/routing.json
+  s_b2a44cf22f03d3::t_f226cbfa45fd27 83-87
+  s_b2a44cf22f03d3::t_096d9c684e32a0 76-82,88-94
+scripts/query_catalog.py
+  s_b2a44cf22f03d3::t_04174eb787f9a7 115-118
+  s_b2a44cf22f03d3::t_fb30b3b5cb2100 111-114,145-147,149,159-160
+scripts/validate_cstack.py
+  s_b2a44cf22f03d3::t_096d9c684e32a0 97,101,103-107,162
+catalog/skills-registry.yaml
+  s_b2a44cf22f03d3::t_97e8cca9edce0f 298,300,302-304
+  s_b2a44cf22f03d3::t_4b0e57ac4961a4 294,299,301
+README.md
+  s_b2a44cf22f03d3::t_04174eb787f9a7 67-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6b6ef71e119e51830f9260a290b2c745c9e0e579",
+  "prompts": {},
+  "sessions": {
+    "s_b2a44cf22f03d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273ee-366d-7611-a060-d3135fe7e03e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "randomseed713 <randomseed713@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_04174eb787f9a7": 33,
+    "t_096d9c684e32a0": 33,
+    "t_4b0e57ac4961a4": 33,
+    "t_97e8cca9edce0f": 33,
+    "t_f226cbfa45fd27": 33,
+    "t_fb30b3b5cb2100": 33
+  }
+}
