@@ -1,0 +1,74 @@
+playbooks/model-integration.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+catalog/skills-registry.yaml
+  s_b2a44cf22f03d3::t_14bc9c70b9f8ae 150
+  s_b2a44cf22f03d3::t_f7c5a02ddcdf9a 293-305
+skills/cstack-help/SKILL.md
+  s_b2a44cf22f03d3::t_ec5a8aaa45f1de 11
+scripts/setup_cstack.py
+  s_b2a44cf22f03d3::t_75bb16b082798f 8,25
+evals/routing.json
+  s_b2a44cf22f03d3::t_7bcff85a3b479c 62-77
+playbooks/infrastructure-migration.md
+  s_b2a44cf22f03d3::t_6269bf42561826 1-12
+playbooks/kernel-engineering.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+playbooks/capacity-planning.md
+  s_b2a44cf22f03d3::t_6269bf42561826 1-12
+scripts/query_catalog.py
+  s_b2a44cf22f03d3::t_14bc9c70b9f8ae 173-174
+  s_b2a44cf22f03d3::t_75bb16b082798f 14,17,46-49,76-78,100,102-105,135
+playbooks/performance-optimization.md
+  s_b2a44cf22f03d3::t_6269bf42561826 1-12
+principles/infra-principles.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+playbooks/numerical-correctness.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+playbooks/infrastructure-investigation.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+playbooks/checkpoint-recovery.md
+  s_b2a44cf22f03d3::t_6269bf42561826 1-12
+playbooks/performance-analysis.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+playbooks/production-incident.md
+  s_b2a44cf22f03d3::t_6269bf42561826 1-12
+scripts/validate_cstack.py
+  s_b2a44cf22f03d3::t_14bc9c70b9f8ae 5,93-94,96-104,118
+playbooks/architecture-design.md
+  s_b2a44cf22f03d3::t_cc92b6772f7389 1-12
+skills/cstack-mode/SKILL.md
+  s_b2a44cf22f03d3::t_ec5a8aaa45f1de 12,14
+README.md
+  s_b2a44cf22f03d3::t_ec5a8aaa45f1de 3,45-66,86-88,98,109
+docs/SKILLS-CATALOG.md
+  s_b2a44cf22f03d3::t_7103f69d11a79e 9-13,118,137-140,150-153,174-177,186-189,206-209,218-221,308-311,334-337,374-378,395-397
+  s_b2a44cf22f03d3::t_7de1434461c5c1 398
+playbooks/distributed-debugging-workflow.md
+  s_b2a44cf22f03d3::t_6269bf42561826 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "89eb688f54d61a579db87245c32c37cde0738d18",
+  "prompts": {},
+  "sessions": {
+    "s_b2a44cf22f03d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273ee-366d-7611-a060-d3135fe7e03e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "randomseed713 <randomseed713@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_14bc9c70b9f8ae": 27,
+    "t_6269bf42561826": 27,
+    "t_7103f69d11a79e": 27,
+    "t_75bb16b082798f": 27,
+    "t_7bcff85a3b479c": 27,
+    "t_cc92b6772f7389": 27,
+    "t_ec5a8aaa45f1de": 27,
+    "t_f7c5a02ddcdf9a": 27
+  }
+}
