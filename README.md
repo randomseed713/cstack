@@ -42,17 +42,22 @@ Codex 与 Antigravity 共用一份安装。入口文件会写入本机 cstack �
 - `cstack-help` 只查目录。无命中时可以改用短语、技术名或类别。
 - `setup-cstack` 管理上述三个本地入口。
 
-路由按中英文短语和 ID 匹配，最多返回五条。可加 `--repo owner/repo` 提高目标仓库已命中项的顺序。结果包含候选 ID、领域、层级、摘要及固定版本链接。命中表示相关性，执行前还要核对版本、宿主仓库和工具依赖。
+路由按中英文短语、技术上下文和 ID 匹配，最多返回五条。已知仓库时加 `--repo owner/repo`。同一句“优化 Triton kernel”会根据目标仓库优先推荐 vLLM 或 TensorRT-LLM 的技能。Triton Server 部署任务则按 PyTorch、TorchScript 或 ONNX 区分，未说明格式时先查通用配置文档。结果包含候选 ID、领域、层级、摘要及固定版本链接。执行前还要核对版本、宿主仓库和工具依赖。
 
 ```sh
 python3 scripts/query_catalog.py --route '吞吐下降，需要分析 torch profiler'
+python3 scripts/query_catalog.py --route '优化 Triton kernel' --repo NVIDIA/TensorRT-LLM
 python3 scripts/query_catalog.py --install pstack-playbook-perf-issue
 python3 scripts/query_catalog.py --install llm-torch-profiler-analysis
 ```
 
-`--install` 只接受档案中的精确 `on_demand` ID，按 Git 提交拉取到 `${XDG_CACHE_HOME:-$HOME/.cache}/cstack` 下，打印供 Agent 读取的入口路径。外部文件留在客户端发现目录之外，无需重启客户端。脚本不会执行上游代码，也不会安装系统依赖。缓存按提交隔离，已有文件直接复用。若本地缓存被修改，请清理对应版本后重新获取。
+`--install` 只接受档案中的精确 `on_demand` ID，按 Git 提交拉取到 `${XDG_CACHE_HOME:-$HOME/.cache}/cstack` 下，打印供 Agent 读取的入口路径。外部文件留在客户端发现目录之外，无需重启客户端。脚本不会执行上游代码，也不会安装系统依赖。
 
-通常只获取对应 Skill 目录。pstack 取完整 `pstack/`，保留流程、原则、脚本和适配文档。mattpocock 取 `skills/`，保留 `grill-with-docs` 所依赖的 `grilling`、`domain-modeling` 等。安装范围与进入模型的文本量分开控制。
+调用策略与安装层级相互独立。`invocation: user` 的技能只在查询中展示，不参与自动路由。用户点名技能后才能使用 `--explicit`，例如 `--install pstack-tdd --explicit`。该参数无法解锁参考项或排除项。`invocation: model` 允许自动匹配。读取流程或下载整个目录不代表可以调用里面的所有技能。
+
+缓存按仓库、提交和所选路径隔离。每次使用前按首次下载时记录的 Git 对象 ID 校验入口、脚本和引用文件。缓存完整时可离线复用。发现缺失、内容变化或多余文件时，先重新下载并验证，成功后再替换缓存。离线时校验失败会报错。请勿在缓存里保留本地修改。此检查依赖可信的本机校验清单，无法识别缓存与清单同时被篡改的情形。
+
+通常只获取对应 Skill 目录。跨目录依赖用 `include` 逐项声明同一仓库中的相对路径，保留上游目录结构。例如 `llm-torch-profiler-analysis` 会一并获取来源说明、流水线分析和模型层追踪两个配套技能。pstack 取完整 `pstack/`，保留流程、原则、脚本和适配文档。mattpocock 取 `skills/`，保留 `grill-with-docs` 所依赖的 `grilling`、`domain-modeling` 等。安装范围与进入模型的文本量分开控制。
 
 外部来源均是待实测的候选。上游对客户端、模型、代理、提交或发布的指令不能扩大用户授权。仅在符合当前项目约束时采用相应步骤。参考项只能查阅，排除项不参与路由和安装。
 
@@ -75,6 +80,6 @@ python3 scripts/sync_upstream.py --repo cursor/plugins
 python3 scripts/sync_upstream.py
 ```
 
-网络检查对比默认分支与锁定提交，检查整棵 Skill 目录或指定参考文件的增删改。报告保留英文状态码并附中文说明。请重点查看需要审阅的变化（`review`）和未能检查的来源（`unavailable`）。失败项返回非零退出码。检查不改写锁定提交。
+网络检查对比默认分支与锁定提交，检查整棵 Skill 目录、`include` 依赖或指定参考文件的增删改。报告保留英文状态码并附中文说明。请重点查看需要审阅的变化（`review`）和未能检查的来源（`unavailable`）。失败项返回非零退出码。检查不改写锁定提交。
 
 GitHub Actions 在推送和 PR 上离线验证。在默认分支启用工作流后，每周一 09:17（北京时间）或手动触发时生成 `upstream-report`。审核变更时检查真实调用方和测试，比较旧版与候选版在同一任务上的结果。用中文记录提炼的工程经验，注明适用条件并附上游原始链接。更新来源提交后重新生成目录。回滚时恢复上一个审阅通过的注册表和目录。该阶段不自动合入、不上传用户会话，也不将源码更新视为工程能力提升。

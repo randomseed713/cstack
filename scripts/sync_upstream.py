@@ -1,11 +1,10 @@
 """比较上游默认分支与锁定版本中的文件变化。只生成报告，不修改代码或注册表。"""
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
-from fetch_skill import git
+from fetch_skill import git, paths_for
 from query_catalog import ChineseParser, load
 
 
@@ -16,8 +15,7 @@ def compare(repo, source, entries):
     new = git("ls-remote", "--exit-code", remote, "HEAD").decode().split()[0]
     if new == old:
         return f"{repo} unchanged 上游版本未变 {old}"
-    paths = {source.get("bundle", str(Path(e["path"]).parent))
-             if e["tier"] == "on_demand" else e["path"] for e in entries}
+    paths = {p for e in entries for p in paths_for(e, source)}
     with tempfile.TemporaryDirectory() as tmp:
         git("init", "--bare", "--quiet", cwd=tmp)
         git("fetch", "--quiet", "--depth=1", "--filter=blob:none", "--no-tags",

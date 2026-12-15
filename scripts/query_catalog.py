@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from fetch_skill import install
+from fetch_skill import install, paths_for
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/skills-registry.yaml"
@@ -36,6 +36,12 @@ class ChineseParser(argparse.ArgumentParser):
         self.exit(2, f"{self.prog} 参数错误，运行 --help 查看用法。\n{message}\n")
 
 
+def valid_path(path):
+    return (isinstance(path, str) and re.fullmatch(r"[\w./-]+", path)
+            and all(p.lower() not in ("", ".", "..", ".git") and not p.startswith("-")
+                    for p in path.split("/")))
+
+
 def validate(db):
     entries, sources = db["entries"], db["sources"]
     ids = set()
@@ -46,17 +52,21 @@ def validate(db):
             raise ValueError(f"请为 {repo} 指定完整的 Git 提交哈希")
         if "bundle" in src and not re.fullmatch(r"[\w-]+", src["bundle"]):
             raise ValueError(f"{repo} 的打包目录无效")
+    excluded = [(e["repo"].casefold(), e["path"]) for e in entries if e["tier"] == "excluded"]
     for e in entries:
         key, repo, path, tier = e["id"], e["repo"], e["path"], e["tier"]
         if key in ids or not re.fullmatch(r"[\w.-]+", key):
             raise ValueError(f"条目 ID 无效或重复：{key}")
         ids.add(key)
         if (tier not in TIERS or e["category"] not in db["domains"] or not e["summary"]
-                or not re.fullmatch(r"[\w./-]+", path)
-                or any(p.lower() in ("", ".", "..", ".git") or p.startswith("-") for p in path.split("/"))):
+                or not valid_path(path)):
             raise ValueError(f"目录条目无效：{key}")
         if repo.casefold() == "irg1008/cstack" and tier != "excluded":
             raise ValueError(f"禁止使用已排除的仓库 {repo}")
+        for field in ("terms", "context"):
+            phrases = e.get(field, [])
+            if not isinstance(phrases, list) or any(not isinstance(t, str) or not t.strip() for t in phrases):
+                raise ValueError(f"条目 {key} 的 {field} 应为非空短语列表")
         if tier == "authored":
             if repo != LOCAL or path != f"skills/{key}/SKILL.md" or not (ROOT / path).is_file():
                 raise ValueError(f"本地技能 {key} 缺失或路径不正确")
@@ -66,6 +76,14 @@ def validate(db):
             bundle = sources[repo].get("bundle")
             if (bundle and not path.startswith(bundle + "/")) or (not bundle and not path.endswith("/SKILL.md")):
                 raise ValueError(f"条目 {key} 的下载路径超出范围")
+            if e.get("invocation") not in ("user", "model"):
+                raise ValueError(f"条目 {key} 缺少有效的调用策略")
+            include = e.get("include", [])
+            if not isinstance(include, list) or not all(map(valid_path, include)):
+                raise ValueError(f"条目 {key} 的附加路径无效")
+            for root in paths_for(e, sources[repo]):
+                if any(r == repo.casefold() and (p == root or p.startswith(root + "/")) for r, p in excluded):
+                    raise ValueError(f"条目 {key} 包含已排除的路径")
     if {e["repo"] for e in entries} != set(sources) | {LOCAL}:
         raise ValueError("存在未使用的来源，或缺少本地技能")
     if len({(e["repo"], e["path"]) for e in entries}) != len(entries):
@@ -97,17 +115,26 @@ def normalize(text):
 
 
 def route(entries, text, repo=None):
-    """Match explicit bilingual phrases. A repository hint only ranks existing matches."""
+    """Match task terms first, then disambiguate by framework and target repository."""
     text = normalize(text)
 
+    def matches(term):
+        return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text)
+
     def score(e):
-        if e["tier"] in ("authored", "excluded"):
+        if e["tier"] in ("authored", "excluded") or e.get("invocation") == "user":
             return 0
         terms = {normalize(t) for t in [e["id"], *e.get("terms", [])]}
-        hits = [t for t in terms if re.search(r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])", text)]
+        hits = [t for t in terms if matches(t)]
         if not hits:
             return 0
-        return sum(map(len, hits)) + (50 if repo and repo.casefold() == e["repo"].casefold() else 0)
+        same_repo = repo and repo.casefold() == e["repo"].casefold()
+        context = e.get("context", [])
+        if context and not any(matches(normalize(t)) or
+                               (same_repo and t.casefold() == repo.split("/")[-1].casefold())
+                               for t in context):
+            return 0
+        return sum(map(len, hits)) + (50 if same_repo else 0) + (10 if context else 0)
 
     ranked = [(score(e), e) for e in entries]
     return [e for value, e in sorted(ranked, key=lambda pair: -pair[0]) if value][:5]
@@ -127,9 +154,14 @@ def markdown(db):
             lines += [f"### {label} (`{tier}`)", ""]
             for e in rows:
                 url = "../" + e["path"] if e["repo"] == LOCAL else locate(e, db)
-                lines.append(f"- [`{e['id']}`]({url}) · {e['summary']} · {e['repo']}")
+                lines.append(f"- [`{e['id']}`]({url}) · {summary(e)} · {e['repo']}")
             lines.append("")
     return "\n".join(lines)
+
+
+def summary(entry):
+    prefix = "仅限用户点名 / Explicit only · " if entry.get("invocation") == "user" else ""
+    return prefix + entry["summary"]
 
 
 def main():
@@ -140,12 +172,15 @@ def main():
                       help="、".join(f"{label} {key}" for key, label in TIERS.items()))
     parser.add_argument("--search", metavar="关键词", help="搜索中英文摘要、技能 ID 或来源仓库")
     parser.add_argument("--repo", metavar="仓库", help="与 --route 配合，优先显示指定仓库的匹配项，例如 pytorch/pytorch")
+    parser.add_argument("--explicit", action="store_true", help="仅当用户已点名时与 --install ID 一起使用")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--route", metavar="任务", help="按任务推荐最多五个条目")
     action.add_argument("--install", metavar="ID", help="下载按需条目到本地缓存，输出入口文件路径")
     action.add_argument("--markdown", action="store_true", help="输出中英双语 Markdown 目录")
     action.add_argument("--check-consistency", action="store_true", help="检查注册表、本地入口和文档是否一致")
     args = parser.parse_args()
+    if args.explicit and not args.install:
+        parser.error("--explicit 只能与 --install ID 一起使用")
     entries = db["entries"]
     if args.markdown:
         sys.stdout.write(markdown(db))
@@ -160,7 +195,7 @@ def main():
         if not e or e["tier"] != "on_demand":
             parser.error(f"无法下载 {args.install}。请提供按需条目（on_demand）的完整 ID。")
         cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")).resolve() / "cstack"
-        print(install(e, db["sources"][e["repo"]], cache))
+        print(install(e, db["sources"][e["repo"]], cache, explicit=args.explicit))
         return
     if args.category:
         entries = [e for e in entries if e["category"] == args.category]
@@ -172,7 +207,7 @@ def main():
     if args.route is not None:
         entries = route(entries, args.route, args.repo)
     for e in entries:
-        print(e["id"], e["category"], e["tier"], e["summary"], locate(e, db), sep="\t")
+        print(e["id"], e["category"], e["tier"], summary(e), locate(e, db), sep="\t")
     if not entries:
         sys.exit("本地目录中没有匹配项。请缩短任务描述，或用 --search 搜索关键词。")
 

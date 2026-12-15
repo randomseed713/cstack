@@ -9,75 +9,75 @@ Each link opens the source. Review dependencies and host requirements before use
 ### 按需加载 (`on_demand`)
 
 - [`grilling`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/grilling/SKILL.md) · 追问设计决策 / Interview · mattpocock/skills
-- [`grill-me`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/grill-me/SKILL.md) · 显式追问 / Interview shortcut · mattpocock/skills
-- [`grill-with-docs`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/grill-with-docs/SKILL.md) · 需求澄清和决策记录 / Interview and ADR · mattpocock/skills
+- [`grill-me`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/grill-me/SKILL.md) · 仅限用户点名 / Explicit only · 显式追问 / Interview shortcut · mattpocock/skills
+- [`grill-with-docs`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/grill-with-docs/SKILL.md) · 仅限用户点名 / Explicit only · 需求澄清和决策记录 / Interview and ADR · mattpocock/skills
 - [`domain-modeling`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/domain-modeling/SKILL.md) · 领域建模 / Domain modeling · mattpocock/skills
-- [`handoff`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/handoff/SKILL.md) · 跨会话交接 / Session handoff · mattpocock/skills
+- [`handoff`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/handoff/SKILL.md) · 仅限用户点名 / Explicit only · 跨会话交接 / Session handoff · mattpocock/skills
 - [`diagnosing-bugs`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/diagnosing-bugs/SKILL.md) · 故障定位 / Debugging · mattpocock/skills
 - [`code-review`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/code-review/SKILL.md) · 代码评审 / Code review · mattpocock/skills
-- [`wayfinder`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/wayfinder/SKILL.md) · 多会话规划 / Multi-session planning · mattpocock/skills
+- [`wayfinder`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/wayfinder/SKILL.md) · 仅限用户点名 / Explicit only · 多会话规划 / Multi-session planning · mattpocock/skills
 - [`prototype`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/prototype/SKILL.md) · 原型验证 / Prototype · mattpocock/skills
 - [`research`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/research/SKILL.md) · 技术调研 / Research · mattpocock/skills
-- [`pstack-architect`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/architect/SKILL.md) · 设计接口、类型与模块边界 / Skill · architect · cursor/plugins
-- [`pstack-arena`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/arena/SKILL.md) · 独立实现并比较多种方案 / Skill · arena · cursor/plugins
-- [`pstack-automate-me`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/automate-me/SKILL.md) · 从工作习惯提炼个人流程 / Skill · automate me · cursor/plugins
-- [`pstack-benchmark-checklist`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/benchmark-checklist/SKILL.md) · 检查基准数据是否可信 / Skill · benchmark checklist · cursor/plugins
-- [`pstack-blast-radius`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/blast-radius/SKILL.md) · 分析改动的影响范围 / Skill · blast radius · cursor/plugins
-- [`pstack-bro`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/bro/SKILL.md) · 用通俗语言重述上条消息 / Skill · bro · cursor/plugins
-- [`pstack-correct`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/correct/SKILL.md) · 用工程约束防止重复犯错 / Skill · correct · cursor/plugins
-- [`pstack-create-formal-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/create-formal-verification-skill/SKILL.md) · 创建形式化验证技能 / Skill · create formal verification skill · cursor/plugins
-- [`pstack-create-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/create-verification-skill/SKILL.md) · 创建项目行为验证技能 / Skill · create verification skill · cursor/plugins
-- [`pstack-figure-it-out`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/figure-it-out/SKILL.md) · 为复杂任务设计验证流程 / Skill · figure it out · cursor/plugins
-- [`pstack-how`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/how/SKILL.md) · 讲解系统如何运行 / Skill · how · cursor/plugins
-- [`pstack-in-your-own-words`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/in-your-own-words/SKILL.md) · 复述目标并核对理解 / Skill · in your own words · cursor/plugins
-- [`pstack-interrogate`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/interrogate/SKILL.md) · 多角度审查代码并验证发现 / Skill · interrogate · cursor/plugins
-- [`pstack-ketchup-video`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/ketchup-video/SKILL.md) · 用短视频回顾进展 / Skill · ketchup video · cursor/plugins
-- [`pstack-ketchup`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/ketchup/SKILL.md) · 回顾进展和待决事项 / Skill · ketchup · cursor/plugins
-- [`pstack-maintain-formal-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/maintain-formal-verification-skill/SKILL.md) · 维护形式化验证技能 / Skill · maintain formal verification skill · cursor/plugins
-- [`pstack-maintain-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/maintain-verification-skill/SKILL.md) · 同步验证流程与实际行为 / Skill · maintain verification skill · cursor/plugins
-- [`pstack-make-bot-ui`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/make-bot-ui/SKILL.md) · 构建机器人控制面板 / Skill · make bot ui · cursor/plugins
-- [`pstack-no-comments`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/no-comments/SKILL.md) · 审查并精简代码注释 / Skill · no comments · cursor/plugins
-- [`pstack-no-prose`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/no-prose/SKILL.md) · 用自动检查替代冗长规则 / Skill · no prose · cursor/plugins
-- [`pstack-poteto-help`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-help/SKILL.md) · 查询 pstack 用法 / Skill · poteto help · cursor/plugins
-- [`pstack-poteto-mode`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-mode/SKILL.md) · 编排 pstack 工作流 / Skill · poteto mode · cursor/plugins
-- [`pstack-principle-attack-the-premise`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-attack-the-premise/SKILL.md) · 检验反复失败的共同前提 / Principle · attack the premise · cursor/plugins
-- [`pstack-principle-boundary-discipline`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-boundary-discipline/SKILL.md) · 在系统边界验证输入 / Principle · boundary discipline · cursor/plugins
-- [`pstack-principle-build-the-lever`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-build-the-lever/SKILL.md) · 用可重复运行的工具完成验证 / Principle · build the lever · cursor/plugins
-- [`pstack-principle-encode-lessons-in-structure`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-encode-lessons-in-structure/SKILL.md) · 将经验落实为自动检查 / Principle · encode lessons in structure · cursor/plugins
-- [`pstack-principle-exhaust-the-design-space`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-exhaust-the-design-space/SKILL.md) · 用原型比较备选设计 / Principle · exhaust the design space · cursor/plugins
-- [`pstack-principle-experience-first`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-experience-first/SKILL.md) · 优先考虑用户体验 / Principle · experience first · cursor/plugins
-- [`pstack-principle-explain-the-number`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-explain-the-number/SKILL.md) · 解释测量结果与限制因素 / Principle · explain the number · cursor/plugins
-- [`pstack-principle-fix-root-causes`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-fix-root-causes/SKILL.md) · 修复根因 / Principle · fix root causes · cursor/plugins
-- [`pstack-principle-foundational-thinking`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-foundational-thinking/SKILL.md) · 先明确数据结构和共享状态 / Principle · foundational thinking · cursor/plugins
-- [`pstack-principle-guard-the-context-window`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-guard-the-context-window/SKILL.md) · 控制上下文开销 / Principle · guard the context window · cursor/plugins
-- [`pstack-principle-laziness-protocol`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-laziness-protocol/SKILL.md) · 以最小改动解决问题 / Principle · laziness protocol · cursor/plugins
-- [`pstack-principle-make-operations-idempotent`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-make-operations-idempotent/SKILL.md) · 保证操作幂等 / Principle · make operations idempotent · cursor/plugins
-- [`pstack-principle-migrate-callers-then-delete-legacy-apis`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) · 迁移调用方后删除旧接口 / Principle · migrate callers then delete legacy apis · cursor/plugins
-- [`pstack-principle-minimize-reader-load`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-minimize-reader-load/SKILL.md) · 降低代码阅读成本 / Principle · minimize reader load · cursor/plugins
-- [`pstack-principle-model-the-domain`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-model-the-domain/SKILL.md) · 用数据结构表达领域规则 / Principle · model the domain · cursor/plugins
-- [`pstack-principle-never-block-on-the-human`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-never-block-on-the-human/SKILL.md) · 在授权内推进可逆工作 / Principle · never block on the human · cursor/plugins
-- [`pstack-principle-outcome-oriented-execution`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-outcome-oriented-execution/SKILL.md) · 按最终目标组织迁移 / Principle · outcome oriented execution · cursor/plugins
-- [`pstack-principle-prove-it-works`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-prove-it-works/SKILL.md) · 验证真实交付结果 / Principle · prove it works · cursor/plugins
-- [`pstack-principle-redesign-from-first-principles`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-redesign-from-first-principles/SKILL.md) · 从基本需求重新审视设计 / Principle · redesign from first principles · cursor/plugins
-- [`pstack-principle-separate-before-serializing-shared-state`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md) · 优先隔离并发写入 / Principle · separate before serializing shared state · cursor/plugins
-- [`pstack-principle-sequence-verifiable-units`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-sequence-verifiable-units/SKILL.md) · 将工作拆成可验证的步骤 / Principle · sequence verifiable units · cursor/plugins
-- [`pstack-principle-subtract-before-you-add`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-subtract-before-you-add/SKILL.md) · 新增前先删减 / Principle · subtract before you add · cursor/plugins
-- [`pstack-principle-test-behavior-not-implementation`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) · 按可观察行为编写测试 / Principle · test behavior not implementation · cursor/plugins
-- [`pstack-principle-type-system-discipline`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-type-system-discipline/SKILL.md) · 用类型约束非法状态 / Principle · type system discipline · cursor/plugins
-- [`pstack-recall`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/recall/SKILL.md) · 从历史会话恢复上下文 / Skill · recall · cursor/plugins
-- [`pstack-reflect`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/reflect/SKILL.md) · 复盘会话并提出技能改进建议 / Skill · reflect · cursor/plugins
-- [`pstack-reframe`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/reframe/SKILL.md) · 重新界定问题 / Skill · reframe · cursor/plugins
+- [`pstack-architect`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/architect/SKILL.md) · 仅限用户点名 / Explicit only · 设计接口、类型与模块边界 / Skill · architect · cursor/plugins
+- [`pstack-arena`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/arena/SKILL.md) · 仅限用户点名 / Explicit only · 独立实现并比较多种方案 / Skill · arena · cursor/plugins
+- [`pstack-automate-me`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/automate-me/SKILL.md) · 仅限用户点名 / Explicit only · 从工作习惯提炼个人流程 / Skill · automate me · cursor/plugins
+- [`pstack-benchmark-checklist`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/benchmark-checklist/SKILL.md) · 仅限用户点名 / Explicit only · 检查基准数据是否可信 / Skill · benchmark checklist · cursor/plugins
+- [`pstack-blast-radius`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/blast-radius/SKILL.md) · 仅限用户点名 / Explicit only · 分析改动的影响范围 / Skill · blast radius · cursor/plugins
+- [`pstack-bro`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/bro/SKILL.md) · 仅限用户点名 / Explicit only · 用通俗语言重述上条消息 / Skill · bro · cursor/plugins
+- [`pstack-correct`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/correct/SKILL.md) · 仅限用户点名 / Explicit only · 用工程约束防止重复犯错 / Skill · correct · cursor/plugins
+- [`pstack-create-formal-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/create-formal-verification-skill/SKILL.md) · 仅限用户点名 / Explicit only · 创建形式化验证技能 / Skill · create formal verification skill · cursor/plugins
+- [`pstack-create-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/create-verification-skill/SKILL.md) · 仅限用户点名 / Explicit only · 创建项目行为验证技能 / Skill · create verification skill · cursor/plugins
+- [`pstack-figure-it-out`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/figure-it-out/SKILL.md) · 仅限用户点名 / Explicit only · 为复杂任务设计验证流程 / Skill · figure it out · cursor/plugins
+- [`pstack-how`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/how/SKILL.md) · 仅限用户点名 / Explicit only · 讲解系统如何运行 / Skill · how · cursor/plugins
+- [`pstack-in-your-own-words`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/in-your-own-words/SKILL.md) · 仅限用户点名 / Explicit only · 复述目标并核对理解 / Skill · in your own words · cursor/plugins
+- [`pstack-interrogate`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/interrogate/SKILL.md) · 仅限用户点名 / Explicit only · 多角度审查代码并验证发现 / Skill · interrogate · cursor/plugins
+- [`pstack-ketchup-video`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/ketchup-video/SKILL.md) · 仅限用户点名 / Explicit only · 用短视频回顾进展 / Skill · ketchup video · cursor/plugins
+- [`pstack-ketchup`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/ketchup/SKILL.md) · 仅限用户点名 / Explicit only · 回顾进展和待决事项 / Skill · ketchup · cursor/plugins
+- [`pstack-maintain-formal-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/maintain-formal-verification-skill/SKILL.md) · 仅限用户点名 / Explicit only · 维护形式化验证技能 / Skill · maintain formal verification skill · cursor/plugins
+- [`pstack-maintain-verification-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/maintain-verification-skill/SKILL.md) · 仅限用户点名 / Explicit only · 同步验证流程与实际行为 / Skill · maintain verification skill · cursor/plugins
+- [`pstack-make-bot-ui`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/make-bot-ui/SKILL.md) · 仅限用户点名 / Explicit only · 构建机器人控制面板 / Skill · make bot ui · cursor/plugins
+- [`pstack-no-comments`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/no-comments/SKILL.md) · 仅限用户点名 / Explicit only · 审查并精简代码注释 / Skill · no comments · cursor/plugins
+- [`pstack-no-prose`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/no-prose/SKILL.md) · 仅限用户点名 / Explicit only · 用自动检查替代冗长规则 / Skill · no prose · cursor/plugins
+- [`pstack-poteto-help`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-help/SKILL.md) · 仅限用户点名 / Explicit only · 查询 pstack 用法 / Skill · poteto help · cursor/plugins
+- [`pstack-poteto-mode`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-mode/SKILL.md) · 仅限用户点名 / Explicit only · 编排 pstack 工作流 / Skill · poteto mode · cursor/plugins
+- [`pstack-principle-attack-the-premise`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-attack-the-premise/SKILL.md) · 仅限用户点名 / Explicit only · 检验反复失败的共同前提 / Principle · attack the premise · cursor/plugins
+- [`pstack-principle-boundary-discipline`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-boundary-discipline/SKILL.md) · 仅限用户点名 / Explicit only · 在系统边界验证输入 / Principle · boundary discipline · cursor/plugins
+- [`pstack-principle-build-the-lever`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-build-the-lever/SKILL.md) · 仅限用户点名 / Explicit only · 用可重复运行的工具完成验证 / Principle · build the lever · cursor/plugins
+- [`pstack-principle-encode-lessons-in-structure`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-encode-lessons-in-structure/SKILL.md) · 仅限用户点名 / Explicit only · 将经验落实为自动检查 / Principle · encode lessons in structure · cursor/plugins
+- [`pstack-principle-exhaust-the-design-space`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-exhaust-the-design-space/SKILL.md) · 仅限用户点名 / Explicit only · 用原型比较备选设计 / Principle · exhaust the design space · cursor/plugins
+- [`pstack-principle-experience-first`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-experience-first/SKILL.md) · 仅限用户点名 / Explicit only · 优先考虑用户体验 / Principle · experience first · cursor/plugins
+- [`pstack-principle-explain-the-number`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-explain-the-number/SKILL.md) · 仅限用户点名 / Explicit only · 解释测量结果与限制因素 / Principle · explain the number · cursor/plugins
+- [`pstack-principle-fix-root-causes`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-fix-root-causes/SKILL.md) · 仅限用户点名 / Explicit only · 修复根因 / Principle · fix root causes · cursor/plugins
+- [`pstack-principle-foundational-thinking`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-foundational-thinking/SKILL.md) · 仅限用户点名 / Explicit only · 先明确数据结构和共享状态 / Principle · foundational thinking · cursor/plugins
+- [`pstack-principle-guard-the-context-window`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-guard-the-context-window/SKILL.md) · 仅限用户点名 / Explicit only · 控制上下文开销 / Principle · guard the context window · cursor/plugins
+- [`pstack-principle-laziness-protocol`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-laziness-protocol/SKILL.md) · 仅限用户点名 / Explicit only · 以最小改动解决问题 / Principle · laziness protocol · cursor/plugins
+- [`pstack-principle-make-operations-idempotent`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-make-operations-idempotent/SKILL.md) · 仅限用户点名 / Explicit only · 保证操作幂等 / Principle · make operations idempotent · cursor/plugins
+- [`pstack-principle-migrate-callers-then-delete-legacy-apis`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) · 仅限用户点名 / Explicit only · 迁移调用方后删除旧接口 / Principle · migrate callers then delete legacy apis · cursor/plugins
+- [`pstack-principle-minimize-reader-load`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-minimize-reader-load/SKILL.md) · 仅限用户点名 / Explicit only · 降低代码阅读成本 / Principle · minimize reader load · cursor/plugins
+- [`pstack-principle-model-the-domain`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-model-the-domain/SKILL.md) · 仅限用户点名 / Explicit only · 用数据结构表达领域规则 / Principle · model the domain · cursor/plugins
+- [`pstack-principle-never-block-on-the-human`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-never-block-on-the-human/SKILL.md) · 仅限用户点名 / Explicit only · 在授权内推进可逆工作 / Principle · never block on the human · cursor/plugins
+- [`pstack-principle-outcome-oriented-execution`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-outcome-oriented-execution/SKILL.md) · 仅限用户点名 / Explicit only · 按最终目标组织迁移 / Principle · outcome oriented execution · cursor/plugins
+- [`pstack-principle-prove-it-works`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-prove-it-works/SKILL.md) · 仅限用户点名 / Explicit only · 验证真实交付结果 / Principle · prove it works · cursor/plugins
+- [`pstack-principle-redesign-from-first-principles`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-redesign-from-first-principles/SKILL.md) · 仅限用户点名 / Explicit only · 从基本需求重新审视设计 / Principle · redesign from first principles · cursor/plugins
+- [`pstack-principle-separate-before-serializing-shared-state`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md) · 仅限用户点名 / Explicit only · 优先隔离并发写入 / Principle · separate before serializing shared state · cursor/plugins
+- [`pstack-principle-sequence-verifiable-units`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-sequence-verifiable-units/SKILL.md) · 仅限用户点名 / Explicit only · 将工作拆成可验证的步骤 / Principle · sequence verifiable units · cursor/plugins
+- [`pstack-principle-subtract-before-you-add`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-subtract-before-you-add/SKILL.md) · 仅限用户点名 / Explicit only · 新增前先删减 / Principle · subtract before you add · cursor/plugins
+- [`pstack-principle-test-behavior-not-implementation`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) · 仅限用户点名 / Explicit only · 按可观察行为编写测试 / Principle · test behavior not implementation · cursor/plugins
+- [`pstack-principle-type-system-discipline`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/principle-type-system-discipline/SKILL.md) · 仅限用户点名 / Explicit only · 用类型约束非法状态 / Principle · type system discipline · cursor/plugins
+- [`pstack-recall`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/recall/SKILL.md) · 仅限用户点名 / Explicit only · 从历史会话恢复上下文 / Skill · recall · cursor/plugins
+- [`pstack-reflect`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/reflect/SKILL.md) · 仅限用户点名 / Explicit only · 复盘会话并提出技能改进建议 / Skill · reflect · cursor/plugins
+- [`pstack-reframe`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/reframe/SKILL.md) · 仅限用户点名 / Explicit only · 重新界定问题 / Skill · reframe · cursor/plugins
 - [`pstack-setup-pstack`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/setup-pstack/SKILL.md) · 配置 pstack 的角色与模型 / Skill · setup pstack · cursor/plugins
-- [`pstack-sharpen`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/sharpen/SKILL.md) · 改进提示词 / Skill · sharpen · cursor/plugins
-- [`pstack-show-me-your-work`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/show-me-your-work/SKILL.md) · 记录关键决策和依据 / Skill · show me your work · cursor/plugins
-- [`pstack-statechart`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/statechart/SKILL.md) · 验证并绘制状态机 / Skill · statechart · cursor/plugins
-- [`pstack-swarm`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/swarm/SKILL.md) · 拆分并汇总多代理任务 / Skill · swarm · cursor/plugins
-- [`pstack-tdd`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/tdd/SKILL.md) · 测试驱动开发 / Skill · tdd · cursor/plugins
-- [`pstack-teach`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/teach/SKILL.md) · 讲解改动的原理与动机 / Skill · teach · cursor/plugins
-- [`pstack-technical-writing`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/technical-writing/SKILL.md) · 撰写技术文档 / Skill · technical writing · cursor/plugins
-- [`pstack-typescript-best-practices`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/typescript-best-practices/SKILL.md) · TypeScript 开发实践 / Skill · typescript best practices · cursor/plugins
-- [`pstack-unslop`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/unslop/SKILL.md) · 精简生硬的文字 / Skill · unslop · cursor/plugins
-- [`pstack-why`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/why/SKILL.md) · 追溯历史设计决策 / Skill · why · cursor/plugins
+- [`pstack-sharpen`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/sharpen/SKILL.md) · 仅限用户点名 / Explicit only · 改进提示词 / Skill · sharpen · cursor/plugins
+- [`pstack-show-me-your-work`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/show-me-your-work/SKILL.md) · 仅限用户点名 / Explicit only · 记录关键决策和依据 / Skill · show me your work · cursor/plugins
+- [`pstack-statechart`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/statechart/SKILL.md) · 仅限用户点名 / Explicit only · 验证并绘制状态机 / Skill · statechart · cursor/plugins
+- [`pstack-swarm`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/swarm/SKILL.md) · 仅限用户点名 / Explicit only · 拆分并汇总多代理任务 / Skill · swarm · cursor/plugins
+- [`pstack-tdd`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/tdd/SKILL.md) · 仅限用户点名 / Explicit only · 测试驱动开发 / Skill · tdd · cursor/plugins
+- [`pstack-teach`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/teach/SKILL.md) · 仅限用户点名 / Explicit only · 讲解改动的原理与动机 / Skill · teach · cursor/plugins
+- [`pstack-technical-writing`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/technical-writing/SKILL.md) · 仅限用户点名 / Explicit only · 撰写技术文档 / Skill · technical writing · cursor/plugins
+- [`pstack-typescript-best-practices`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/typescript-best-practices/SKILL.md) · 仅限用户点名 / Explicit only · TypeScript 开发实践 / Skill · typescript best practices · cursor/plugins
+- [`pstack-unslop`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/unslop/SKILL.md) · 仅限用户点名 / Explicit only · 精简生硬的文字 / Skill · unslop · cursor/plugins
+- [`pstack-why`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/why/SKILL.md) · 仅限用户点名 / Explicit only · 追溯历史设计决策 / Skill · why · cursor/plugins
 - [`pstack-playbook-authoring-a-skill`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md) · 编写或修改技能 / Playbook · authoring a skill · cursor/plugins
 - [`pstack-playbook-autonomous-run`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-mode/playbooks/autonomous-run.md) · 持续执行长任务 / Playbook · autonomous run · cursor/plugins
 - [`pstack-playbook-autopilot-full`](https://github.com/cursor/plugins/blob/c0458dfddcfdf623f4dbba4d9a9421946462367f/pstack/skills/poteto-mode/playbooks/autopilot-full.md) · 并行验证并合并独立 PR / Playbook · autopilot full · cursor/plugins
@@ -207,6 +207,7 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ### 仅供参考 (`reference_or_sanitize`)
 
+- [`cuda-memory-management`](https://github.com/pytorch/pytorch/blob/773a356c99b9676a69a982613d2989ab8c709e9c/docs/source/notes/cuda.md) · 训练显存管理 / CUDA memory management · pytorch/pytorch
 - [`training-checks`](https://github.com/pytorch/torchtitan/blob/dc6e0d78107bc6e2dba95e1cda7645e590e189fb/AGENTS.md) · 训练数值验收 / Training checks · pytorch/torchtitan
 
 ## 后训练 / Post-training (`post-training`)
@@ -249,8 +250,13 @@ Each link opens the source. Review dependencies and host requirements before use
 
 - [`triton-onnx-model-repository`](https://github.com/triton-inference-server/server/blob/46e033d3c1ee6b0cf83f4be07e20c25a946b791d/skills/triton-onnx-model-repository/SKILL.md) · 部署 ONNX / Triton Server deployment · triton-inference-server/server
 - [`triton-pytorch-model-repository`](https://github.com/triton-inference-server/server/blob/46e033d3c1ee6b0cf83f4be07e20c25a946b791d/skills/triton-pytorch-model-repository/SKILL.md) · 部署 PyTorch / Triton model repository · triton-inference-server/server
+- [`vllm-deploy-simple`](https://github.com/vllm-project/vllm-skills/blob/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-deploy-simple/SKILL.md) · 单机部署并测试 vLLM / Local vLLM deployment · vllm-project/vllm-skills
 - [`vllm-bench-serve`](https://github.com/vllm-project/vllm-skills/blob/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-bench-serve/SKILL.md) · 在线压测 / Serving benchmark · vllm-project/vllm-skills
 - [`aiperf-kube-sweep`](https://github.com/ai-dynamo/aiperf/blob/844871b2b294fe018b086d131876265c2134fa53/.agents/skills/aiperf-kube-sweep/SKILL.md) · 集群压测 / Kubernetes sweeps · ai-dynamo/aiperf
+
+### 仅供参考 (`reference_or_sanitize`)
+
+- [`triton-server-config`](https://github.com/triton-inference-server/server/blob/46e033d3c1ee6b0cf83f4be07e20c25a946b791d/docs/user_guide/model_configuration.md) · 模型服务配置 / Triton Server configuration · triton-inference-server/server
 
 ## 多模态 / Multimodal (`multimodal`)
 
@@ -339,6 +345,7 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ### 仅供参考 (`reference_or_sanitize`)
 
+- [`aiperf-benchmark`](https://github.com/ai-dynamo/aiperf/blob/844871b2b294fe018b086d131876265c2134fa53/README.md) · 推理压测 / Inference benchmark · ai-dynamo/aiperf
 - [`mlperf-loadgen`](https://github.com/mlcommons/inference/blob/a2d775dfc1a7a770f89ad32a179c4f7645e1f7e8/loadgen/README.md) · 推理负载发生器 / Load generation · mlcommons/inference
 
 ## 稳定性与可观测性 / Reliability and observability (`reliability`)
@@ -347,12 +354,13 @@ Each link opens the source. Review dependencies and host requirements before use
 
 - [`debug-ima`](https://github.com/vllm-project/vllm/blob/f44aa3f3bc34fa2a67d46e48c1764f2bb2f7ae67/.agents/skills/debug-ima/SKILL.md) · 非法显存访问 / CUDA illegal memory access · vllm-project/vllm
 - [`debug-distributed-hang`](https://github.com/sgl-project/sglang/blob/6dd48fb054f02cd06f7e50ba8a4773e449f134e9/.agents/skills/debug-distributed-hang/SKILL.md) · 多卡推理卡死 / Distributed inference hangs · sgl-project/sglang
-- [`debug-training-logs`](https://github.com/NVIDIA-NeMo/Speech/blob/b0549637aee1d68647824b570604ba539047e905/.claude/skills/debug-training-logs/SKILL.md) · 分布式训练日志 / Training failures · NVIDIA-NeMo/Speech
+- [`debug-training-logs`](https://github.com/NVIDIA-NeMo/Speech/blob/b0549637aee1d68647824b570604ba539047e905/.claude/skills/debug-training-logs/SKILL.md) · 仅限用户点名 / Explicit only · 分布式训练日志 / Training failures · NVIDIA-NeMo/Speech
 - [`gke-ai-troubleshooting-tpu-mxla-hang`](https://github.com/google/skills/blob/618a63d15392ce228cbeb0d928c9cd7a951585a5/skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md) · GKE 多切片卡死 / TPU hangs · google/skills
 
 ### 仅供参考 (`reference_or_sanitize`)
 
 - [`nvrx-attr`](https://github.com/NVIDIA/nvidia-resiliency-ext/blob/ac8b95600c3867ae3919bd54b26ec5b92d700274/src/nvidia_resiliency_ext/skills/nvrx-attr/SKILL.md) · 故障归因 / Failure attribution (含软链 / contains symlinks) · NVIDIA/nvidia-resiliency-ext
+- [`distributed-debugging`](https://github.com/pytorch/pytorch/blob/773a356c99b9676a69a982613d2989ab8c709e9c/docs/source/distributed.md) · 分布式训练卡死与集合通信排障 / Distributed debugging · pytorch/pytorch
 
 ## 实验与评测 / MLOps and evaluation (`mlops`)
 
