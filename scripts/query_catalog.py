@@ -11,9 +11,10 @@ from fetch_skill import install, paths_for
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/skills-registry.yaml"
-TIERS = {"authored": "自研入口", "on_demand": "按需加载",
+TIERS = {"authored": "本地自研", "on_demand": "按需加载",
          "reference_or_sanitize": "仅供参考", "excluded": "禁止安装"}
 LOCAL = "randomseed713/cstack"
+LOCAL_PATHS = {"skill": "skills/{}/SKILL.md", "playbook": "playbooks/{}.md", "principles": "principles/{}.md"}
 
 
 class ChineseParser(argparse.ArgumentParser):
@@ -42,6 +43,10 @@ def valid_path(path):
                     for p in path.split("/")))
 
 
+def is_entrypoint(entry):
+    return entry["tier"] == "authored" and entry.get("type", "skill") == "skill"
+
+
 def validate(db):
     entries, sources = db["entries"], db["sources"]
     ids = set()
@@ -68,8 +73,9 @@ def validate(db):
             if not isinstance(phrases, list) or any(not isinstance(t, str) or not t.strip() for t in phrases):
                 raise ValueError(f"条目 {key} 的 {field} 应为非空短语列表")
         if tier == "authored":
-            if repo != LOCAL or path != f"skills/{key}/SKILL.md" or not (ROOT / path).is_file():
-                raise ValueError(f"本地技能 {key} 缺失或路径不正确")
+            layout = LOCAL_PATHS.get(e.get("type", "skill"))
+            if repo != LOCAL or not layout or path != layout.format(key) or not (ROOT / path).is_file():
+                raise ValueError(f"本地条目 {key} 缺失或路径不正确")
         elif repo not in sources:
             raise ValueError(f"未登记来源仓库 {repo}")
         if tier == "on_demand":
@@ -91,13 +97,25 @@ def validate(db):
     if {e["category"] for e in entries if e["tier"] != "excluded"} != set(db["domains"]):
         raise ValueError("有技术领域尚未收录可用条目")
     dirs = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
-    if dirs != {e["id"] for e in entries if e["tier"] == "authored"}:
+    if dirs != {e["id"] for e in entries if is_entrypoint(e)}:
         raise ValueError("本地技能目录与注册表不一致")
+    for kind in ("playbook", "principles"):
+        files = {p.relative_to(ROOT).as_posix() for p in ROOT.glob(LOCAL_PATHS[kind].format("*"))}
+        if files != {e["path"] for e in entries if e.get("type") == kind and e["tier"] == "authored"}:
+            raise ValueError(f"本地 {kind} 文件与注册表不一致")
 
 
 def load():
     db = json.loads(CATALOG.read_text(encoding="utf-8"))
     validate(db)
+    # 只读取本地文档的首行，标题随文档更新，无需在关键词中重复维护。
+    for entry in db["entries"]:
+        if entry["tier"] == "authored" and not is_entrypoint(entry):
+            with (ROOT / entry["path"]).open(encoding="utf-8") as page:
+                heading = page.readline().strip()
+            if not heading.startswith("# "):
+                raise ValueError(f"缺少文档标题：{entry['path']}")
+            entry["titles"] = [normalize(heading[2:]), normalize(entry["summary"].partition(" / ")[0])]
     return db
 
 
@@ -122,9 +140,13 @@ def route(entries, text, repo=None):
         return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text)
 
     def score(e):
-        if e["tier"] in ("authored", "excluded") or e.get("invocation") == "user":
+        if is_entrypoint(e) or e["tier"] == "excluded" or e.get("invocation") == "user":
             return 0
+        titles = e.get("titles", [])
+        if text in titles:
+            return float("inf")
         terms = {normalize(t) for t in [e["id"], *e.get("terms", [])]}
+        terms.update(titles)
         hits = [t for t in terms if matches(t)]
         if not hits:
             return 0
@@ -134,7 +156,8 @@ def route(entries, text, repo=None):
                                (same_repo and t.casefold() == repo.split("/")[-1].casefold())
                                for t in context):
             return 0
-        return sum(map(len, hits)) + (50 if same_repo else 0) + (10 if context else 0)
+        # 本地流程的上下文只过滤歧义，不挤掉已有的框架专用条目。
+        return sum(map(len, hits)) + (50 if same_repo else 0) + (10 if context and not titles else 0)
 
     ranked = [(score(e), e) for e in entries]
     return [e for value, e in sorted(ranked, key=lambda pair: -pair[0]) if value][:5]
@@ -160,6 +183,8 @@ def markdown(db):
 
 
 def summary(entry):
+    if entry.get("type") == "playbook":
+        return "本地流程 · " + entry["summary"]
     prefix = "仅限用户点名 / Explicit only · " if entry.get("invocation") == "user" else ""
     return prefix + entry["summary"]
 

@@ -6,6 +6,11 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 通用工程 / Software engineering (`general-swe`)
 
+### 本地自研 (`authored`)
+
+- [`architecture-design`](../playbooks/architecture-design.md) · 本地流程 · AI Infra 架构设计与选型 / Architecture design · randomseed713/cstack
+- [`infra-principles`](../principles/infra-principles.md) · AI Infra 八条工程原则 / AI infrastructure principles · randomseed713/cstack
+
 ### 按需加载 (`on_demand`)
 
 - [`grilling`](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/productivity/grilling/SKILL.md) · 追问设计决策 / Interview · mattpocock/skills
@@ -110,7 +115,7 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 技能治理 / Skill operations (`meta-skill-ops`)
 
-### 自研入口 (`authored`)
+### 本地自研 (`authored`)
 
 - [`cstack-mode`](../skills/cstack-mode/SKILL.md) · 任务编排 / Route a task · randomseed713/cstack
 - [`cstack-help`](../skills/cstack-help/SKILL.md) · 查找能力 / Discover capabilities · randomseed713/cstack
@@ -129,6 +134,10 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 异构硬件 / Hardware (`hardware`)
 
+### 本地自研 (`authored`)
+
+- [`infrastructure-migration`](../playbooks/infrastructure-migration.md) · 本地流程 · 跨硬件、框架与版本迁移 / Infrastructure migration · randomseed713/cstack
+
 ### 按需加载 (`on_demand`)
 
 - [`rocm-doctor`](https://github.com/amd/skills/blob/4a2db88c434c4698c14c915fb70f260af4fd4963/skills/rocm-doctor/SKILL.md) · ROCm 环境诊断 / ROCm diagnostics · amd/skills
@@ -137,6 +146,10 @@ Each link opens the source. Review dependencies and host requirements before use
 - [`npu-arch`](https://github.com/tile-ai/tilelang-ascend/blob/de7438b511cd2a28dfc8dd456f2ba0df0fe4c00d/.agents/skills/npu-arch/SKILL.md) · 昇腾硬件架构 / Ascend architecture · tile-ai/tilelang-ascend
 
 ## 算子开发 / Kernels (`kernel`)
+
+### 本地自研 (`authored`)
+
+- [`kernel-engineering`](../playbooks/kernel-engineering.md) · 本地流程 · 算子开发与验证 / Kernel engineering · randomseed713/cstack
 
 ### 按需加载 (`on_demand`)
 
@@ -158,6 +171,10 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 数值精度 / Numerical accuracy (`numerics`)
 
+### 本地自研 (`authored`)
+
+- [`numerical-correctness`](../playbooks/numerical-correctness.md) · 本地流程 · 数值正确性与精度对齐 / Numerical correctness · randomseed713/cstack
+
 ### 按需加载 (`on_demand`)
 
 - [`kernel-numerics-verifier`](https://github.com/pytorch/torchtitan/blob/dc6e0d78107bc6e2dba95e1cda7645e590e189fb/.claude/skills/kernel-numerics-verifier/SKILL.md) · 低精度算子前反向校验 / Kernel accuracy · pytorch/torchtitan
@@ -165,6 +182,10 @@ Each link opens the source. Review dependencies and host requirements before use
 - [`kl-consistency-test`](https://github.com/sgl-project/sglang/blob/6dd48fb054f02cd06f7e50ba8a4773e449f134e9/.agents/skills/kl-consistency-test/SKILL.md) · 预填充与解码一致性 / Prefill vs decode · sgl-project/sglang
 
 ## 框架与运行时 / Frameworks and runtimes (`framework`)
+
+### 本地自研 (`authored`)
+
+- [`infrastructure-investigation`](../playbooks/infrastructure-investigation.md) · 本地流程 · 基础设施调查与调用链追踪 / Infrastructure investigation · randomseed713/cstack
 
 ### 按需加载 (`on_demand`)
 
@@ -182,6 +203,10 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 模型接入 / Model integration (`model`)
 
+### 本地自研 (`authored`)
+
+- [`model-integration`](../playbooks/model-integration.md) · 本地流程 · 模型接入与验证 / Model integration · randomseed713/cstack
+
 ### 按需加载 (`on_demand`)
 
 - [`adding-model-support`](https://github.com/NVIDIA-NeMo/Megatron-Bridge/blob/c935cf1354b6b5e953b5fddc2d031e6237374be6/skills/adding-model-support/SKILL.md) · 新模型接入 / Model integration · NVIDIA-NeMo/Megatron-Bridge
@@ -189,6 +214,10 @@ Each link opens the source. Review dependencies and host requirements before use
 - [`add-or-fix-type-checking`](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/.ai/skills/add-or-fix-type-checking/SKILL.md) · Transformers 类型检查 / Type checks · huggingface/transformers
 
 ## 分布式并行 / Distributed execution (`distributed`)
+
+### 本地自研 (`authored`)
+
+- [`distributed-debugging-workflow`](../playbooks/distributed-debugging-workflow.md) · 本地流程 · 分布式故障排查 / Distributed debugging · randomseed713/cstack
 
 ### 按需加载 (`on_demand`)
 
@@ -276,6 +305,10 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 容量与成本 / Capacity and cost (`capacity`)
 
+### 本地自研 (`authored`)
+
+- [`capacity-planning`](../playbooks/capacity-planning.md) · 本地流程 · 容量与成本规划 / Capacity planning · randomseed713/cstack
+
 ### 按需加载 (`on_demand`)
 
 - [`aisim-gpu-selection-and-sizing`](https://github.com/NVIDIA/skills/blob/17cf38afce618a15d2210b89419ca3723cbfa1c7/skills/aisim-gpu-selection-and-sizing/SKILL.md) · 离线选卡 / GPU sizing · NVIDIA/skills
@@ -297,6 +330,10 @@ Each link opens the source. Review dependencies and host requirements before use
 - [`faiss-contributing`](https://github.com/facebookresearch/faiss/blob/c6ec6b1ce6a6ace64bac6ac21673047184049525/.agents/skills/faiss-contributing/SKILL.md) · 向量库贡献 / FAISS contributions · facebookresearch/faiss
 
 ## 存储与恢复 / Storage and recovery (`storage`)
+
+### 本地自研 (`authored`)
+
+- [`checkpoint-recovery`](../playbooks/checkpoint-recovery.md) · 本地流程 · 检查点保存与恢复 / Checkpoint recovery · randomseed713/cstack
 
 ### 按需加载 (`on_demand`)
 
@@ -334,6 +371,11 @@ Each link opens the source. Review dependencies and host requirements before use
 
 ## 性能分析与基准 / Profiling and benchmarks (`profiling`)
 
+### 本地自研 (`authored`)
+
+- [`performance-analysis`](../playbooks/performance-analysis.md) · 本地流程 · 性能分析与瓶颈定位 / Performance analysis · randomseed713/cstack
+- [`performance-optimization`](../playbooks/performance-optimization.md) · 本地流程 · 性能优化与收益验证 / Performance optimization · randomseed713/cstack
+
 ### 按需加载 (`on_demand`)
 
 - [`rocprof-compute-roofline`](https://github.com/amd/skills/blob/4a2db88c434c4698c14c915fb70f260af4fd4963/skills/rocprof-compute-roofline/SKILL.md) · AMD 性能上限 / ROCm roofline · amd/skills
@@ -349,6 +391,10 @@ Each link opens the source. Review dependencies and host requirements before use
 - [`mlperf-loadgen`](https://github.com/mlcommons/inference/blob/a2d775dfc1a7a770f89ad32a179c4f7645e1f7e8/loadgen/README.md) · 推理负载发生器 / Load generation · mlcommons/inference
 
 ## 稳定性与可观测性 / Reliability and observability (`reliability`)
+
+### 本地自研 (`authored`)
+
+- [`production-incident`](../playbooks/production-incident.md) · 本地流程 · 生产故障分析与恢复 / Production incident · randomseed713/cstack
 
 ### 按需加载 (`on_demand`)
 

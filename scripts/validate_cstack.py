@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -89,8 +90,24 @@ def main():
         if actual != expected:
             sys.exit(f"任务「{task}」预期匹配 {expected}，实际匹配 {actual}")
     combined = route(db["entries"], "吞吐下降，需要分析 torch profiler", "cursor/plugins")
-    if [e["id"] for e in combined] != ["pstack-playbook-perf-issue", "llm-torch-profiler-analysis"]:
+    if [e["id"] for e in combined] != ["pstack-playbook-perf-issue", "performance-analysis",
+                                       "llm-torch-profiler-analysis"]:
         sys.exit("跨领域任务的候选顺序不符合预期")
+    guides = [e for e in db["entries"] if e.get("type") in ("playbook", "principles")]
+    title_checks = 0
+    for guide in guides:
+        page = ROOT / guide["path"]
+        body = page.read_text(encoding="utf-8")
+        if not body.startswith("# ") or guide["id"] not in cases.values():
+            sys.exit(f"缺少内容或路由用例：{page}")
+        for title in {body.splitlines()[0][2:].strip(), guide["summary"].split(" / ")[0]}:
+            matches = route(db["entries"], title)
+            if not matches or matches[0]["id"] != guide["id"]:
+                sys.exit(f"中文标题「{title}」未优先匹配 {guide['id']}")
+            title_checks += 1
+        for link in re.findall(r"\]\(([^)]+\.md)\)", body):
+            if not (page.parent / link).is_file():
+                sys.exit(f"本地引用失效：{page} → {link}")
     repos = ("vllm-project/vllm", "NVIDIA/TensorRT-LLM")
     for repo in repos:
         matches = route(db["entries"], "优化 Triton kernel", repo)
@@ -104,7 +121,7 @@ def main():
                                  env=dict(os.environ, GIT_ALLOW_PROTOCOL=""))
         if not blocked.returncode or b"--explicit" not in blocked.stderr:
             sys.exit(f"未阻止隐式安装：{key}")
-    for key in ("wechat-scroll-ocr", "dcp-resume", "../other"):
+    for key in ("wechat-scroll-ocr", "dcp-resume", "../other", "checkpoint-recovery", "infra-principles"):
         blocked = subprocess.run(cli + ["--install", key, "--explicit"], capture_output=True)
         if blocked.returncode != 2 or b"on_demand" not in blocked.stderr:
             sys.exit(f"未按预期拒绝下载 {key}")
@@ -142,7 +159,7 @@ def main():
                     sys.exit("出现部分安装或覆盖了用户文件")
             else:
                 sys.exit("遇到文件冲突时未停止操作")
-    print(f"验证通过，共 {len(cases) + 1 + len(repos)} 个路由用例，入口元数据共 {size} 字节")
+    print(f"验证通过，共 {len(cases) + 1 + len(repos)} 个路由用例，{title_checks} 项中文标题检查，入口元数据共 {size} 字节")
 
 
 if __name__ == "__main__":
