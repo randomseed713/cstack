@@ -1,6 +1,8 @@
 """发现上游技能和工程资料的增量变化，只生成候选报告，不更新注册表。"""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+import hashlib
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -18,11 +20,16 @@ GUIDANCE = re.compile(
 UTC = "%Y-%m-%dT%H:%M:%SZ"
 
 
-def changes(delta, entries, source, url, old, new):
-    """Parse Git's NUL-delimited raw diff. Never check out or execute upstream files."""
+def scan_scope(entries, source):
     tracked = {path for e in entries if e["tier"] != "excluded" for path in paths_for(e, source)}
     excluded = {e["path"].removesuffix("/SKILL.md") for e in entries if e["tier"] == "excluded"}
     registered = {e["path"] for e in entries}
+    return tracked, excluded, registered
+
+
+def changes(delta, scope, url, old, new):
+    """Parse Git's NUL-delimited raw diff. Never check out or execute upstream files."""
+    tracked, excluded, registered = scope
     paths = iter(delta.split(b"\0")[:-1])
     seen = set()
     for header in paths:
@@ -56,7 +63,12 @@ def compare(repo, source, entries, state=None):
     url = f"https://github.com/{repo}"
     pin = source["revision"]
     previous = state or {}
-    old = previous.get("head", pin) if previous.get("pin") == pin else pin
+    scope = scan_scope(entries, source)
+    digest = hashlib.sha256(json.dumps([sorted(paths) for paths in scope]).encode()).hexdigest()
+    # 新增跟踪路径可能在上次扫描前就已改变，旧范围的进度无法证明它已被检查。
+    old = pin
+    if previous.get("pin") == pin and previous.get("scope") == digest:
+        old = previous.get("head", pin)
     if not isinstance(old, str) or not re.fullmatch("[0-9a-f]{40}", old):
         raise ValueError("扫描记录中的提交哈希无效")
     remote = url + ".git"
@@ -72,11 +84,11 @@ def compare(repo, source, entries, state=None):
                 remote, old, new, cwd=tmp)
             delta = git("diff", "--raw", "-z", "--no-abbrev", "--find-renames=100%",
                         "--no-ext-diff", "--no-textconv", old, new, cwd=tmp)
-        rows = list(changes(delta, entries, source, url, old, new))
+        rows = list(changes(delta, scope, url, old, new))
         status = f"review 待审阅 {len(rows)} 项" if rows else "no tracked changes 无相关变化"
         report = "\n".join([f"{repo} {status} {url}/compare/{old}...{new}", *rows])
     if state is not None:
-        state.update(pin=pin, head=new)
+        state.update(pin=pin, head=new, scope=digest)
     return report
 
 
@@ -134,7 +146,7 @@ def main():
                 since = progress.setdefault("since", start)
                 try:
                     rows = events(repo, since, end)
-                except (OSError, ValueError, KeyError) as exc:
+                except (OSError, HTTPException, ValueError, KeyError) as exc:
                     failed += 1
                     print(f"{repo} unavailable GitHub 动态检查失败：{exc}")
                 else:

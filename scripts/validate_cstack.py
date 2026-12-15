@@ -1,4 +1,7 @@
 """离线检查技能目录、任务匹配、客户端安装和排除规则。"""
+from contextlib import redirect_stdout
+from http.client import IncompleteRead
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -12,7 +15,7 @@ from fetch_skill import git, install
 from query_catalog import ROOT, load, route
 from setup_cstack import CLIENTS, setup
 from github_events import events
-from sync_upstream import compare
+from sync_upstream import compare, main as scan, read_state
 
 
 def check_upstream(tmp):
@@ -70,9 +73,17 @@ def check_upstream(tmp):
             sys.exit("上游报告包含排除项或无关文件")
         if report.count("新技能候选") != 1 or report.count("同内容副本") != 1:
             sys.exit("相同内容的新技能未归组")
+        reordered = dict(entry, include=list(reversed(entry["include"])))
         if progress["head"] != revisions[1]["revision"] or " unchanged " not in compare(
-                entry["repo"], revisions[0], [entry, blocked], progress):
+                entry["repo"], revisions[0], [blocked, reordered], progress):
             sys.exit("增量检查重复报告旧变化")
+        narrow = dict(entry, include=["peer"])
+        if "docs/reference.md" in compare(entry["repo"], revisions[0], [narrow, blocked], progress):
+            sys.exit("减少跟踪范围后仍报告旧依赖")
+        if "M\tdocs/reference.md" not in compare(entry["repo"], revisions[0], [entry, blocked], progress):
+            sys.exit("上游 HEAD 未变时漏报新增依赖的变化")
+        if "M\t.agents/skills/ignored/SKILL.md" not in compare(entry["repo"], revisions[0], [entry], progress):
+            sys.exit("取消排除后未重新检查对应路径")
         paths = [install(entry, rev, tmp / "cache") for rev in revisions]
         if [p.parents[1].joinpath("docs/reference.md").read_text() for p in paths] != ["old", "new"]:
             sys.exit("不同提交版本的缓存未隔离")
@@ -126,6 +137,28 @@ def check_events():
         sys.exit("GitHub 动态筛选、分页或去重错误")
 
 
+def check_interrupted_response(tmp):
+    repos = ("local/a", "local/b", "local/c")
+    pin = "a" * 40
+    db = {"sources": {r: {"revision": pin} for r in repos},
+          "entries": [dict(repo=r, tier="on_demand", path="skill/SKILL.md") for r in repos]}
+    state = tmp / "scan.json"
+    since = "2026-01-01T00:00:00Z"
+    state.write_text(json.dumps({"version": 1, "repos": {repos[1]: {"since": since}}}))
+    output = StringIO()
+    with patch.object(sys, "argv", ["sync_upstream", "--state", str(state), "--events"]), \
+            patch("sync_upstream.load", return_value=db), \
+            patch("sync_upstream.git", return_value=f"{pin}\tHEAD\n".encode()), \
+            patch("sync_upstream.events", side_effect=[[], IncompleteRead(b""), []]), redirect_stdout(output):
+        code = scan()
+    progress = read_state(state)
+    if code != 1 or "local/b unavailable" not in output.getvalue():
+        sys.exit("响应中断未报告对应仓库失败")
+    if (progress[repos[1]]["since"] != since or progress[repos[1]]["head"] != pin
+            or any(progress[r]["since"] <= since for r in (repos[0], repos[2]))):
+        sys.exit("响应中断影响其他进度或错误推进了失败仓库的扫描起点")
+
+
 def main():
     cli = [sys.executable, str(ROOT / "scripts/query_catalog.py")]
     subprocess.run(cli + ["--check-consistency"], check=True)
@@ -176,6 +209,7 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp)
+        check_interrupted_response(project)
         check_upstream(project)
         for client in CLIENTS:
             setup(project, client)

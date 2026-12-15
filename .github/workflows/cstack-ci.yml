@@ -38,15 +38,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=upstream-report" |
-            jq -r '[.artifacts[] | select(.expired == false and
+          previous=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?name=upstream-report&per_page=100" |
+            jq -sr '[.[].artifacts[] | select(.expired == false and
               .workflow_run.head_branch == env.GITHUB_REF_NAME and
               (.workflow_run.head_repository_id | tostring) == env.GITHUB_REPOSITORY_ID)]
-              | max_by(.created_at) | .workflow_run.id // empty')
+              | max_by([.created_at, .id]) | .workflow_run.id // empty')
           if [[ -n "$previous" ]]; then
             gh run download "$previous" --name upstream-report --dir "$RUNNER_TEMP/previous"
             if [[ -f "$RUNNER_TEMP/previous/state.json" ]]; then
               cp "$RUNNER_TEMP/previous/state.json" "$RUNNER_TEMP/state.json"
+              echo "已恢复扫描进度，来源运行 $previous"
             fi
           fi
       - name: 扫描技能、工程资料与 GitHub 动态
