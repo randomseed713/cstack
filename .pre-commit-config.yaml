@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: cstack-validate
+        name: Validate cstack catalog and routing
+        entry: python3 scripts/validate_cstack.py
+        language: system
+        pass_filenames: false
+        always_run: true
