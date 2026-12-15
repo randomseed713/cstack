@@ -23,13 +23,40 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency: upstream-${{ github.ref }}
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 scripts/sync_upstream.py > upstream.txt
+      - name: 恢复同仓库同分支上次扫描的进度
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=upstream-report" |
+            jq -r '[.artifacts[] | select(.expired == false and
+              .workflow_run.head_branch == env.GITHUB_REF_NAME and
+              (.workflow_run.head_repository_id | tostring) == env.GITHUB_REPOSITORY_ID)]
+              | max_by(.created_at) | .workflow_run.id // empty')
+          if [[ -n "$previous" ]]; then
+            gh run download "$previous" --name upstream-report --dir "$RUNNER_TEMP/previous"
+            if [[ -f "$RUNNER_TEMP/previous/state.json" ]]; then
+              cp "$RUNNER_TEMP/previous/state.json" "$RUNNER_TEMP/state.json"
+            fi
+          fi
+      - name: 扫描技能、工程资料与 GitHub 动态
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_upstream.py --events --state "$RUNNER_TEMP/state.json" > "$RUNNER_TEMP/upstream.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: upstream-report
-          path: upstream.txt
+          path: |
+            ${{ runner.temp }}/upstream.txt
+            ${{ runner.temp }}/state.json

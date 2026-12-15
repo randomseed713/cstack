@@ -11,6 +11,7 @@ from unittest.mock import patch
 from fetch_skill import git, install
 from query_catalog import ROOT, load, route
 from setup_cstack import CLIENTS, setup
+from github_events import events
 from sync_upstream import compare
 
 
@@ -32,16 +33,46 @@ def check_upstream(tmp):
     revisions = []
     for version in ("old", "new"):
         (source / "docs/reference.md").write_text(version)
-        git("add", "skill", "docs", "peer", cwd=source)
+        for name, content in (("moved" if version == "new" else "original", "same"),
+                              ("updated", version), ("ignored", version)):
+            file = source / ".agents/skills" / name / "SKILL.md"
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(content)
+        if version == "old":
+            (source / "docs/SKILL.md").write_text("removed")
+        else:
+            (source / ".agents/skills/original/SKILL.md").unlink()
+            (source / "docs/SKILL.md").unlink()
+            (source / "nested/.claude/skills/new").mkdir(parents=True)
+            (source / "nested/.claude/skills/new/SKILL.md").write_text("discovered")
+            (source / "docs/copy").mkdir()
+            (source / "docs/copy/SKILL.md").write_text("discovered")
+            (source / "docs/RFC-1.md").write_text("proposal")
+            (source / "unrelated.txt").write_text("noise")
+        git("add", "-A", cwd=source)
         git("-c", "user.name=cstack", "-c", "user.email=test@example.org", "commit",
             "--no-gpg-sign", "--quiet", "-m", version, cwd=source)
         revisions.append({"revision": git("rev-parse", "HEAD", cwd=source).decode().strip()})
     with patch.dict(os.environ, GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_COUNT="1",
                     GIT_CONFIG_KEY_0=f"url.{source.as_uri()}.insteadOf",
                     GIT_CONFIG_VALUE_0="https://github.com/local/check.git"):
-        report = compare(entry["repo"], revisions[0], [entry])
+        blocked = {"tier": "excluded", "path": ".agents/skills/ignored/SKILL.md"}
+        progress = {}
+        report = compare(entry["repo"], revisions[0], [entry, blocked], progress)
         if "M\tdocs/reference.md" not in report:
             sys.exit("未检测到引用文件的变化")
+        for change in ("A\tnested/.claude/skills/new/SKILL.md", "D\tdocs/SKILL.md",
+                       "M\t.agents/skills/updated/SKILL.md", "A\tdocs/RFC-1.md",
+                       "R100\t.agents/skills/original/SKILL.md\t.agents/skills/moved/SKILL.md"):
+            if change not in report:
+                sys.exit(f"遗漏上游变化：{change}")
+        if "ignored/" in report or "unrelated.txt" in report:
+            sys.exit("上游报告包含排除项或无关文件")
+        if report.count("新技能候选") != 1 or report.count("同内容副本") != 1:
+            sys.exit("相同内容的新技能未归组")
+        if progress["head"] != revisions[1]["revision"] or " unchanged " not in compare(
+                entry["repo"], revisions[0], [entry, blocked], progress):
+            sys.exit("增量检查重复报告旧变化")
         paths = [install(entry, rev, tmp / "cache") for rev in revisions]
         if [p.parents[1].joinpath("docs/reference.md").read_text() for p in paths] != ["old", "new"]:
             sys.exit("不同提交版本的缓存未隔离")
@@ -79,10 +110,27 @@ def check_upstream(tmp):
                     sys.exit(f"未修复损坏或缺失的缓存文件 {file}")
 
 
+def check_events():
+    start, end = "2026-01-01T00:00:00Z", "2026-01-08T00:00:00Z"
+    issue = dict(number=1, title="训练卡死", labels=[], state="open", updated_at=end)
+    pr = dict(issue, number=2, title="fix", labels=[{"name": "performance"}],
+              state="closed", pull_request={"merged_at": end})
+    rfc = dict(issue, number=3, title="[RFC] Design")
+    release = dict(tag_name="v2", draft=False, prerelease=False, published_at=end)
+    pages = [([issue, pr], True), ([pr, rfc, dict(issue, number=4, title="typo"),
+                                  dict(issue, number=5, updated_at=start)], False),
+             ([release, dict(release, tag_name="hidden", draft=True)], False)]
+    with patch("github_events.page", side_effect=pages):
+        rows = events("local/check", start, end)
+    if [r.split("\t")[0] for r in rows] != ["Issue open", "PR merged", "RFC/Issue open", "Release 正式版"]:
+        sys.exit("GitHub 动态筛选、分页或去重错误")
+
+
 def main():
     cli = [sys.executable, str(ROOT / "scripts/query_catalog.py")]
     subprocess.run(cli + ["--check-consistency"], check=True)
     db = load()
+    check_events()
     cases = json.loads((ROOT / "evals/routing.json").read_text(encoding="utf-8"))
     for task, expected in cases.items():
         results = route(db["entries"], task)
