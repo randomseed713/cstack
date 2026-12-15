@@ -24,6 +24,7 @@ class ChineseParser(argparse.ArgumentParser):
 
     def format_help(self):
         return (super().format_help().replace("usage: ", "用法　", 1)
+                .replace("positional arguments:", "位置参数")
                 .replace("optional arguments:", "选项").replace("options:", "选项"))
 
     def add_choice(self, flag, choices, **kwargs):

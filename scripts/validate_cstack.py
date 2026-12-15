@@ -15,6 +15,7 @@ from fetch_skill import git, install
 from query_catalog import ROOT, load, route
 from setup_cstack import CLIENTS, setup
 from github_events import events
+from shortlist_upstream import shortlist
 from sync_upstream import compare, main as scan, read_state
 
 
@@ -73,6 +74,10 @@ def check_upstream(tmp):
             sys.exit("上游报告包含排除项或无关文件")
         if report.count("新技能候选") != 1 or report.count("同内容副本") != 1:
             sys.exit("相同内容的新技能未归组")
+        git_rows = report.splitlines()[1:]
+        digest = shortlist(git_rows + [f"共 {len(git_rows)} 条待审阅记录，0 项检查失败。"])
+        if digest.count("新技能候选") != 1 or "同内容副本" in digest or "docs/RFC-1.md" not in digest:
+            sys.exit("精选遗漏新技能或 RFC，或重复收录相同内容")
         reordered = dict(entry, include=list(reversed(entry["include"])))
         if progress["head"] != revisions[1]["revision"] or " unchanged " not in compare(
                 entry["repo"], revisions[0], [blocked, reordered], progress):
@@ -127,14 +132,43 @@ def check_events():
     pr = dict(issue, number=2, title="fix", labels=[{"name": "performance"}],
               state="closed", pull_request={"merged_at": end})
     rfc = dict(issue, number=3, title="[RFC] Design")
+    incident = dict(issue, number=6, title="故障复盘")
     release = dict(tag_name="v2", draft=False, prerelease=False, published_at=end)
     pages = [([issue, pr], True), ([pr, rfc, dict(issue, number=4, title="typo"),
-                                  dict(issue, number=5, updated_at=start)], False),
+                                  dict(issue, number=5, updated_at=start), incident], False),
              ([release, dict(release, tag_name="hidden", draft=True)], False)]
     with patch("github_events.page", side_effect=pages):
         rows = events("local/check", start, end)
-    if [r.split("\t")[0] for r in rows] != ["Issue open", "PR merged", "RFC/Issue open", "Release 正式版"]:
+    if [r.split("\t")[0] for r in rows] != ["Issue open", "PR merged", "RFC/Issue open", "Issue open", "Release 正式版"]:
         sys.exit("GitHub 动态筛选、分页或去重错误")
+    digest = shortlist(rows + ["共 5 条待审阅记录，0 项检查失败。"])
+    if "精选 2 条" not in digest or rows[2] not in digest or rows[3] not in digest:
+        sys.exit("精选未保留故障复盘、开放 RFC 或其来源")
+
+
+def check_shortlist():
+    def pr(repo, number, title, state="merged"):
+        return f'PR {state}\t2026-01-01T00:00:00Z\t"{title}"\thttps://github.com/local/{repo}/pull/{number}'
+
+    rows = [pr("a", 1, "Perf 2x"), pr("a", 2, r" PERF\t 2x "), pr("b", 1, "Perf 25%"),
+            pr("b", 1, "Perf 2x"), pr("a", 3, "修复精度回归"), pr("a", 4, "Fix deadlock"),
+            pr("a", 5, "Redesign scheduler"), pr("b", 2, "Fix rounding"),
+            pr("c", 1, "Perf 4x", "open"), pr("c", 2, "Fix hang", "closed")]
+    footer = "共 10 条待审阅记录，0 项检查失败。"
+    result = shortlist(rows + [footer])
+    if result != shortlist(rows[::-1] + [footer]) or "精选 5 条" not in result or result.count("/local/a/") != 3:
+        sys.exit("精选排序、同仓去重、跨仓保留或仓库上限错误")
+    if result.count("性能优化") != 2 or rows[7] not in result or "PR open" in result or "PR closed" in result:
+        sys.exit("精选未正确处理重复 PR、正确性修复或未合并 PR")
+    many = [pr(i, 1, "性能提升2倍") for i in range(9)]
+    if "精选 6 条" not in shortlist(many + ["共 9 条待审阅记录，0 项检查失败。"]):
+        sys.exit("单一主题超过精选上限")
+    try:
+        shortlist(rows[:-1] + [footer])
+    except ValueError:
+        pass
+    else:
+        sys.exit("接受了条数不符的上游报告")
 
 
 def check_interrupted_response(tmp):
@@ -154,6 +188,8 @@ def check_interrupted_response(tmp):
     progress = read_state(state)
     if code != 1 or "local/b unavailable" not in output.getvalue():
         sys.exit("响应中断未报告对应仓库失败")
+    if "1 项检查失败。 精选 0 条" not in shortlist(output.getvalue().splitlines()):
+        sys.exit("精选未保留扫描失败数")
     if (progress[repos[1]]["since"] != since or progress[repos[1]]["head"] != pin
             or any(progress[r]["since"] <= since for r in (repos[0], repos[2]))):
         sys.exit("响应中断影响其他进度或错误推进了失败仓库的扫描起点")
@@ -164,6 +200,7 @@ def main():
     subprocess.run(cli + ["--check-consistency"], check=True)
     db = load()
     check_events()
+    check_shortlist()
     cases = json.loads((ROOT / "evals/routing.json").read_text(encoding="utf-8"))
     for task, expected in cases.items():
         results = route(db["entries"], task)
