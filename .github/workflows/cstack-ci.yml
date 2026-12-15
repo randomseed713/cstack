@@ -51,13 +51,18 @@ jobs:
             fi
           fi
       - name: 扫描技能、工程资料与 GitHub 动态
+        id: scan
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/sync_upstream.py --events --state "$RUNNER_TEMP/state.json" > "$RUNNER_TEMP/upstream.txt"
+      - name: 离线筛选工程线索
+        if: always() && steps.scan.outcome != 'skipped'
+        run: python3 scripts/shortlist_upstream.py "$RUNNER_TEMP/upstream.txt" > "$RUNNER_TEMP/shortlist.txt"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: upstream-report
           path: |
+            ${{ runner.temp }}/shortlist.txt
             ${{ runner.temp }}/upstream.txt
             ${{ runner.temp }}/state.json
