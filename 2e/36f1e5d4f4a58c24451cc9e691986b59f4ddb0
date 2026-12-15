@@ -1,0 +1,29 @@
+scripts/validate_cstack.py
+  s_b2a44cf22f03d3::t_906b6a8e8dea25 2-4,18,76,78,80-86,140-161,212
+README.md
+  s_b2a44cf22f03d3::t_7d8ada2698ee54 127
+.github/workflows/cstack-ci.yml
+  s_b2a44cf22f03d3::t_7d8ada2698ee54 41-42,45,50
+scripts/sync_upstream.py
+  s_b2a44cf22f03d3::t_7d8ada2698ee54 4-5,23,27-32,66-71,87,91,149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2e36f1e5d4f4a58c24451cc9e691986b59f4ddb0",
+  "prompts": {},
+  "sessions": {
+    "s_b2a44cf22f03d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273ee-366d-7611-a060-d3135fe7e03e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "randomseed713 <randomseed713@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7d8ada2698ee54": 38,
+    "t_906b6a8e8dea25": 38
+  }
+}
