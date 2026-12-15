@@ -94,11 +94,17 @@ def main():
                                        "llm-torch-profiler-analysis"]:
         sys.exit("跨领域任务的候选顺序不符合预期")
     guides = [e for e in db["entries"] if e.get("type") in ("playbook", "principles")]
+    title_checks = 0
     for guide in guides:
         page = ROOT / guide["path"]
         body = page.read_text(encoding="utf-8")
-        if not body.strip() or guide["id"] not in cases.values():
+        if not body.startswith("# ") or guide["id"] not in cases.values():
             sys.exit(f"缺少内容或路由用例：{page}")
+        for title in {body.splitlines()[0][2:].strip(), guide["summary"].split(" / ")[0]}:
+            matches = route(db["entries"], title)
+            if not matches or matches[0]["id"] != guide["id"]:
+                sys.exit(f"中文标题「{title}」未优先匹配 {guide['id']}")
+            title_checks += 1
         for link in re.findall(r"\]\(([^)]+\.md)\)", body):
             if not (page.parent / link).is_file():
                 sys.exit(f"本地引用失效：{page} → {link}")
@@ -153,7 +159,7 @@ def main():
                     sys.exit("出现部分安装或覆盖了用户文件")
             else:
                 sys.exit("遇到文件冲突时未停止操作")
-    print(f"验证通过，共 {len(cases) + 1 + len(repos)} 个路由用例，入口元数据共 {size} 字节")
+    print(f"验证通过，共 {len(cases) + 1 + len(repos)} 个路由用例，{title_checks} 项中文标题检查，入口元数据共 {size} 字节")
 
 
 if __name__ == "__main__":

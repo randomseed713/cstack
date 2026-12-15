@@ -64,7 +64,9 @@ python3 scripts/query_catalog.py --tier authored --route '推理服务的延迟�
 
 ### 选择配套技能
 
-路由按中英文短语、技术上下文和 ID 匹配，最多返回五条。已知仓库时加 `--repo owner/repo`。同一句“优化 Triton kernel”会根据目标仓库优先推荐 vLLM 或 TensorRT-LLM 的技能。Triton Server 部署任务则按 PyTorch、TorchScript 或 ONNX 区分，未说明格式时先查通用配置文档。结果包含候选 ID、领域、层级、摘要及固定版本链接。执行前还要核对版本、宿主仓库和工具依赖。
+路由按中英文短语、技术上下文和 ID 匹配，最多返回五条。直接输入本地文档标题或目录中文名时，对应条目排在首位。例如，`--route '性能分析'` 优先返回本地流程。描述问题时保留“检查点”“训练进度”等线索，有助于区分训练恢复与普通文件恢复。
+
+已知仓库时加 `--repo owner/repo`。同一句“优化 Triton kernel”会根据目标仓库优先推荐 vLLM 或 TensorRT-LLM 的技能。Triton Server 部署任务则按 PyTorch、TorchScript 或 ONNX 区分，未说明格式时先查通用配置文档。结果包含候选 ID、领域、层级、摘要及固定版本链接。执行前还要核对版本、宿主仓库和工具依赖。
 
 ```sh
 python3 scripts/query_catalog.py --route '吞吐下降，需要分析 torch profiler'

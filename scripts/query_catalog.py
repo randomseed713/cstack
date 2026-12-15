@@ -108,6 +108,14 @@ def validate(db):
 def load():
     db = json.loads(CATALOG.read_text(encoding="utf-8"))
     validate(db)
+    # 只读取本地文档的首行，标题随文档更新，无需在关键词中重复维护。
+    for entry in db["entries"]:
+        if entry["tier"] == "authored" and not is_entrypoint(entry):
+            with (ROOT / entry["path"]).open(encoding="utf-8") as page:
+                heading = page.readline().strip()
+            if not heading.startswith("# "):
+                raise ValueError(f"缺少文档标题：{entry['path']}")
+            entry["titles"] = [normalize(heading[2:]), normalize(entry["summary"].partition(" / ")[0])]
     return db
 
 
@@ -134,7 +142,11 @@ def route(entries, text, repo=None):
     def score(e):
         if is_entrypoint(e) or e["tier"] == "excluded" or e.get("invocation") == "user":
             return 0
+        titles = e.get("titles", [])
+        if text in titles:
+            return float("inf")
         terms = {normalize(t) for t in [e["id"], *e.get("terms", [])]}
+        terms.update(titles)
         hits = [t for t in terms if matches(t)]
         if not hits:
             return 0
@@ -144,7 +156,8 @@ def route(entries, text, repo=None):
                                (same_repo and t.casefold() == repo.split("/")[-1].casefold())
                                for t in context):
             return 0
-        return sum(map(len, hits)) + (50 if same_repo else 0) + (10 if context else 0)
+        # 本地流程的上下文只过滤歧义，不挤掉已有的框架专用条目。
+        return sum(map(len, hits)) + (50 if same_repo else 0) + (10 if context and not titles else 0)
 
     ranked = [(score(e), e) for e in entries]
     return [e for value, e in sorted(ranked, key=lambda pair: -pair[0]) if value][:5]
