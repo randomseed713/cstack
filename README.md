@@ -1,6 +1,6 @@
 # cstack
 
-面向通用软件工程和 AI Infra 的 Agent Skill 工具集。v0.1 只向项目安装三个入口，按任务查找工程方法、上游 Skill 和验证案例。
+面向通用软件工程和 AI Infra 的 Agent Skill 工具集。v0.2 提供 12 个跨框架工程流程和 [8 条工程原则](principles/infra-principles.md)。项目仍只安装三个入口，按任务读取所需内容。
 
 三个入口默认用中文交流，保留英文技术名词、命令、API 和原始报错。可以直接指定其他回复语言。项目内代码与文档沿用目标仓库的语言习惯。上游 Skill 保留原文，目录提供中文说明。
 
@@ -42,6 +42,28 @@ Codex 与 Antigravity 共用一份安装。入口文件会写入本机 cstack �
 - `cstack-help` 只查目录。无命中时可以改用短语、技术名或类别。
 - `setup-cstack` 管理上述三个本地入口。
 
+### 本地工程流程
+
+例如，用户问“断点续训后为什么重复读了数据”，先查看[检查点保存与恢复](playbooks/checkpoint-recovery.md)，核对已提交的训练进度和数据游标。仅在需要了解某个框架的具体行为时，再查对应的实现和测试。
+
+```sh
+python3 scripts/query_catalog.py --tier authored --search playbook
+python3 scripts/query_catalog.py --route '断点续训后为什么重复读了数据'
+python3 scripts/query_catalog.py --tier authored --route '推理服务的延迟忽高忽低'
+```
+
+| 当前目标 | 推荐流程 |
+|---|---|
+| 理解与设计 | [基础设施调查](playbooks/infrastructure-investigation.md) · [架构设计](playbooks/architecture-design.md) |
+| 开发与迁移 | [模型接入](playbooks/model-integration.md) · [算子开发](playbooks/kernel-engineering.md) · [基础设施迁移](playbooks/infrastructure-migration.md) |
+| 精度与性能 | [数值正确性](playbooks/numerical-correctness.md) · [性能分析](playbooks/performance-analysis.md) · [性能优化](playbooks/performance-optimization.md) |
+| 故障与恢复 | [分布式排障](playbooks/distributed-debugging-workflow.md) · [检查点恢复](playbooks/checkpoint-recovery.md) · [生产故障](playbooks/production-incident.md) |
+| 资源与成本 | [容量规划](playbooks/capacity-planning.md) |
+
+本地自研条目（`authored`）中，只有 `skills/` 下的三个入口会部署到客户端。`playbooks/` 和 `principles/` 下的 Markdown 文件留在本仓库，按查询结果直接读取，无需下载。更新已有项目的入口时，重新运行上面的安装命令。
+
+### 选择配套技能
+
 路由按中英文短语、技术上下文和 ID 匹配，最多返回五条。已知仓库时加 `--repo owner/repo`。同一句“优化 Triton kernel”会根据目标仓库优先推荐 vLLM 或 TensorRT-LLM 的技能。Triton Server 部署任务则按 PyTorch、TorchScript 或 ONNX 区分，未说明格式时先查通用配置文档。结果包含候选 ID、领域、层级、摘要及固定版本链接。执行前还要核对版本、宿主仓库和工具依赖。
 
 ```sh
@@ -61,7 +83,9 @@ python3 scripts/query_catalog.py --install llm-torch-profiler-analysis
 
 外部来源均是待实测的候选。上游对客户端、模型、代理、提交或发布的指令不能扩大用户授权。仅在符合当前项目约束时采用相应步骤。参考项只能查阅，排除项不参与路由和安装。
 
-## 维护与评测
+## 维护与验证
+
+只为解决用户的实际问题执行必要验证。复用已有日志、测试和结果，日常维护只运行确定性的目录与路由检查。不要为了评估 cstack 单独安排 Agent 完成任务、对照实验或历史回放。用户明确要求的性能测试、精度验证等工程工作照常进行。
 
 注册表采用 YAML 1.2 的 JSON 子集，Python 标准库即可读取。它同时维护 26 个 AI Infra 技术领域、通用工程、技能治理、来源提交及精确路径。新增条目时验证实际入口、跨目录引用和适用场景，补充命中及误触发用例，然后重新生成目录并检查。
 
@@ -71,7 +95,7 @@ python3 scripts/query_catalog.py --check-consistency
 python3 scripts/validate_cstack.py
 ```
 
-验证包含目录同步、本地入口、路由、排除、安装冲突与卸载。发现列表设 2,500 字节静态上限，作为基本元数据检查。实际 2,500 Token 预算需在同一客户端、模型和项目中对比安装前后的新会话请求，分开记录显式调用后的开销。
+验证包含目录同步、本地文档链接、入口、路由、排除、安装冲突与卸载。发现列表设 2,500 字节静态上限。此检查只覆盖入口元数据，实际常驻增量以客户端请求为准，目标不超过 2,500 Tokens。
 
 ## 上游更新
 
@@ -82,4 +106,4 @@ python3 scripts/sync_upstream.py
 
 网络检查对比默认分支与锁定提交，检查整棵 Skill 目录、`include` 依赖或指定参考文件的增删改。报告保留英文状态码并附中文说明。请重点查看需要审阅的变化（`review`）和未能检查的来源（`unavailable`）。失败项返回非零退出码。检查不改写锁定提交。
 
-GitHub Actions 在推送和 PR 上离线验证。在默认分支启用工作流后，每周一 09:17（北京时间）或手动触发时生成 `upstream-report`。审核变更时检查真实调用方和测试，比较旧版与候选版在同一任务上的结果。用中文记录提炼的工程经验，注明适用条件并附上游原始链接。更新来源提交后重新生成目录。回滚时恢复上一个审阅通过的注册表和目录。该阶段不自动合入、不上传用户会话，也不将源码更新视为工程能力提升。
+GitHub Actions 在推送和 PR 上离线验证。在默认分支启用工作流后，每周一 09:17（北京时间）或手动触发时生成 `upstream-report`。审核变更时检查真实调用方、测试与已有运行证据。用中文记录提炼的工程经验，注明适用条件并附上游原始链接。更新来源提交后重新生成目录。回滚时恢复上一个审阅通过的注册表和目录。该阶段不自动合入、不上传用户会话，也不将源码更新视为工程能力提升。

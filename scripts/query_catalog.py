@@ -11,9 +11,10 @@ from fetch_skill import install, paths_for
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog/skills-registry.yaml"
-TIERS = {"authored": "自研入口", "on_demand": "按需加载",
+TIERS = {"authored": "本地自研", "on_demand": "按需加载",
          "reference_or_sanitize": "仅供参考", "excluded": "禁止安装"}
 LOCAL = "randomseed713/cstack"
+LOCAL_PATHS = {"skill": "skills/{}/SKILL.md", "playbook": "playbooks/{}.md", "principles": "principles/{}.md"}
 
 
 class ChineseParser(argparse.ArgumentParser):
@@ -42,6 +43,10 @@ def valid_path(path):
                     for p in path.split("/")))
 
 
+def is_entrypoint(entry):
+    return entry["tier"] == "authored" and entry.get("type", "skill") == "skill"
+
+
 def validate(db):
     entries, sources = db["entries"], db["sources"]
     ids = set()
@@ -68,8 +73,9 @@ def validate(db):
             if not isinstance(phrases, list) or any(not isinstance(t, str) or not t.strip() for t in phrases):
                 raise ValueError(f"条目 {key} 的 {field} 应为非空短语列表")
         if tier == "authored":
-            if repo != LOCAL or path != f"skills/{key}/SKILL.md" or not (ROOT / path).is_file():
-                raise ValueError(f"本地技能 {key} 缺失或路径不正确")
+            layout = LOCAL_PATHS.get(e.get("type", "skill"))
+            if repo != LOCAL or not layout or path != layout.format(key) or not (ROOT / path).is_file():
+                raise ValueError(f"本地条目 {key} 缺失或路径不正确")
         elif repo not in sources:
             raise ValueError(f"未登记来源仓库 {repo}")
         if tier == "on_demand":
@@ -91,8 +97,12 @@ def validate(db):
     if {e["category"] for e in entries if e["tier"] != "excluded"} != set(db["domains"]):
         raise ValueError("有技术领域尚未收录可用条目")
     dirs = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
-    if dirs != {e["id"] for e in entries if e["tier"] == "authored"}:
+    if dirs != {e["id"] for e in entries if is_entrypoint(e)}:
         raise ValueError("本地技能目录与注册表不一致")
+    for kind in ("playbook", "principles"):
+        files = {p.relative_to(ROOT).as_posix() for p in ROOT.glob(LOCAL_PATHS[kind].format("*"))}
+        if files != {e["path"] for e in entries if e.get("type") == kind and e["tier"] == "authored"}:
+            raise ValueError(f"本地 {kind} 文件与注册表不一致")
 
 
 def load():
@@ -122,7 +132,7 @@ def route(entries, text, repo=None):
         return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", text)
 
     def score(e):
-        if e["tier"] in ("authored", "excluded") or e.get("invocation") == "user":
+        if is_entrypoint(e) or e["tier"] == "excluded" or e.get("invocation") == "user":
             return 0
         terms = {normalize(t) for t in [e["id"], *e.get("terms", [])]}
         hits = [t for t in terms if matches(t)]
@@ -160,6 +170,8 @@ def markdown(db):
 
 
 def summary(entry):
+    if entry.get("type") == "playbook":
+        return "本地流程 · " + entry["summary"]
     prefix = "仅限用户点名 / Explicit only · " if entry.get("invocation") == "user" else ""
     return prefix + entry["summary"]
 

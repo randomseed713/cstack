@@ -5,7 +5,7 @@ import shlex
 import sys
 import tempfile
 
-from query_catalog import ROOT, ChineseParser, load
+from query_catalog import ROOT, ChineseParser, is_entrypoint, load
 
 CLIENTS = {"codex": ".agents", "antigravity": ".agents", "claude": ".claude", "cursor": ".cursor"}
 
@@ -22,7 +22,7 @@ def setup(project, client, check=False, remove=False):
         raise ValueError(f"目标目录包含软链接，已停止操作：{base}")
     changes = {}
     for e in load()["entries"]:
-        if e["tier"] != "authored":
+        if not is_entrypoint(e):
             continue
         target = base / e["id"] / "SKILL.md"
         if target.parent.is_symlink() or target.is_symlink():

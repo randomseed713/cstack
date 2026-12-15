@@ -59,5 +59,20 @@
   "修复 marketing 页面文案": null,
   "最近气温忽高忽低": null,
   "这个项目的预算够不够": null,
-  "帮我解释 Triton": null
+  "帮我解释 Triton": null,
+  "梳理推理请求链路，先别改代码": "infrastructure-investigation",
+  "设计推理服务架构，比较两个候选方案": "architecture-design",
+  "把新模型接入现有推理引擎": "model-integration",
+  "开发一个融合算子，处理非连续输入": "kernel-engineering",
+  "定位混合精度训练的精度偏差": "numerical-correctness",
+  "分析多机训练吞吐为什么上不去": "performance-analysis",
+  "优化推理吞吐，不能牺牲尾延迟": "performance-optimization",
+  "多机训练卡在同步阶段": "distributed-debugging-workflow",
+  "从检查点恢复后丢了几个批次": "checkpoint-recovery",
+  "把训练任务迁移到另一种加速卡": "infrastructure-migration",
+  "估算峰值流量需要多少张卡": "capacity-planning",
+  "线上推理服务大面积超时": "production-incident",
+  "查看 AI Infra 工程原则": "infra-principles",
+  "优化网站图片排版": null,
+  "从备份恢复手机联系人": null
 }
